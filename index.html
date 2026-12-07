@@ -154,6 +154,23 @@ button.tile:hover{border-color:var(--fg);border-top-color:var(--accent,var(--fg)
 @media (max-width:760px){.wrap.wide .editor{grid-template-columns:1fr}}
 .wrap.wide .btn{padding:11px 20px}
 .pill.on{background:var(--ink-fg);color:var(--ink)}
+/* Markets: business arm preview */
+.mkthero{display:grid;gap:12px;border:1px solid var(--line);border-left:3px solid var(--accent);padding:clamp(20px,4vw,36px)}
+.mkthero h2{font:600 clamp(26px,4.5vw,38px)/1.12 var(--display);letter-spacing:-.015em;text-transform:none;max-width:22ch}
+.mkthero p{font-size:clamp(15px,1.8vw,17px)}
+.mkthero .row{gap:8px}
+.chip{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:6px 8px}
+.soon{cursor:default}
+.soon .thumb{background:#0d0d0d;border:1px solid var(--line);color:var(--accent);font:600 clamp(22px,4vw,30px)/1 var(--mono);letter-spacing:.04em}
+.soon .meta{color:var(--accent)}
+.soon p{font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.plan{border:1px solid var(--line);padding:18px;display:grid;gap:10px;align-content:start}
+.plan.hi{border-color:var(--accent)}
+.plan b{font:600 13px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.plan .price{font:600 30px/1 var(--display);white-space:nowrap}
+.plan .price small{font:500 13px var(--mono);color:var(--muted)}
+.plan ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:4px}
 </style>
 <script>
 /* Set up the promise BEFORE the YouTube script loads */
@@ -167,7 +184,7 @@ window.ytReady = new Promise(function(res){
 <div class="app">
   <header>
     <button class="brand" id="home" aria-label="Home" title="Home"><i></i>Middleground</button>
-    <span class="tag">v0.30</span>
+    <span class="tag">v0.31</span>
   </header>
   <main id="main"></main>
 </div>
@@ -415,6 +432,9 @@ const FEATURED = [
   {ytId:"whW1qJZwxs0", name:"The Rise Of Nintendo", channel:"CNBC", duration:1246, cat:"Gaming", moments:[[43,125,"Nintendo and the market today"],[125,188,"The pivot to electronic toys"],[188,257,"The first major hits"],[266,322,"The US video game crash of 1983"],[322,445,"Launching the NES"],[460,546,"Super Mario and the competition"],[652,726,"Reinventing play with the Wii"],[726,790,"From Wii U to the Switch"],[799,903,"The Nintendo difference"],[974,1084,"Mobile and cloud strategy"],[1091,1246,"Life after Miyamoto"]]},
   {ytId:"JMObz0Dgq7M", name:"Gold Explained, Finally", channel:"Johnny Harris", duration:1935, cat:"Business", moments:[[8,86,"Why do we care about gold?"],[107,234,"Gold's origins"],[258,409,"Gold becomes money"],[432,574,"Why gold beat silver"],[709,852,"The gold standard"],[910,1056,"The Fed and gold"],[1181,1326,"Pegged to gold: why the standard cracked"],[1398,1544,"Gold strikes back"],[1561,1660,"Money after gold"],[1699,1844,"The new gold surge"]]},
   {ytId:"pqzcCfUglws", name:"The Psychology of Human Misjudgement - Charlie Munger Full Speech", channel:"BuffettMungerWisdom", duration:4582, cat:"Business", moments:[[27,174,"Why Munger studies human misjudgment"],[174,325,"Incentives and the liking tendency"],[382,541,"Disliking, doubt and inconsistency-avoidance"],[632,786,"Curiosity, fairness and envy"],[825,978,"Reciprocation, association and denial"],[1202,1346,"Self-regard, over-optimism and deprival"],[1583,1733,"Social proof, contrast, stress and availability"],[1925,2079,"Use it or lose it, drugs and aging"],[2351,2505,"Authority, twaddle and reason-respecting"],[3336,3486,"Milgram and combining the tendencies"],[4062,4221,"Psychology and economics"],[4336,4490,"Questions from the audience"]]},
+  /* Markets additions: moments start at the creator's own chapter markers */
+  {ytId:"AwXmUXpjNw4", name:"Jamie Dimon talks Trump, AI and America's future on The Axios Show | Full Interview", channel:"Axios", cat:"Business", moments:[[247,387,"Dimon's outlook for the next decade"],[387,483,"The biggest risks facing America"],[483,600,"Iran, Russia and China"],[708,767,"Why cyber is the AI risk he worries about most"],[767,879,"AI, jobs and retraining workers"],[1468,1618,"Why CEOs should speak up"],[1800,1897,"Tariffs and government intervention"],[2037,2130,"How much longer he'll run JPMorgan"],[2265,2378,"His management advice"],[2378,2403,"Business advice he rejects"]]},
+  {ytId:"jFlnRBO8mcg", name:"The Savings Expert: Passive Income Is A Scam! Post-Traumatic Broke Syndrome Is Controlling Millions!", channel:"The Diary Of A CEO", cat:"Business", moments:[[141,271,"Why learning to spend matters"],[462,612,"Is chasing status a mistake?"],[931,1061,"Every money choice is a trade-off"],[1063,1169,"When saving becomes an addiction"],[1169,1319,"Can money make you happy?"],[1860,1985,"Saving as a way of spending"],[1985,2104,"Envy of other people's wealth"],[2104,2254,"The spectrum of financial independence"],[2325,2475,"How people actually reach financial independence"],[2935,3085,"Why we're wired to want more"],[3279,3340,"Why early retirees often regret it"],[3340,3474,"The passive income myth"],[3535,3685,"Do you need to know economics?"],[4123,4238,"How wealth inequality divides people"],[5116,5231,"Is he optimistic about the Western economy?"],[6757,6907,"Money and raising kids"],[6930,7080,"A formula for spending"]]},
   {ytId:"2MlSJLPxGYs", name:"Steve Jobs Keynote 2007: The First iPhone Presentation", channel:"Techgarage", duration:4750, cat:"Tech & Science", moments:[[14,83,"Opening: a revolutionary product comes along"],[95,252,"iPod, phone, internet communicator: one device"],[287,442,"A user interface built on years of research"],[509,651,"Desktop-class software on a phone"],[715,857,"The 3.5-inch screen and hardware tour"],[879,1030,"Cover Flow and the iPod experience"],[1377,1520,"Making calls on iPhone"],[2112,2257,"The internet communicator: Maps and more"],[3068,3214,"Eric Schmidt on partnering with Apple"],[3435,3581,"Putting it all together: a real-life scenario"],[3718,3863,"Accessories and technology"],[3944,4090,"Wi-Fi, a real browser, and the $499 price"]]},
 ];
 /* Add  cat:"Sports"  (or "TV & Film", "News", "Educational", "Business", "Tech & Science", "Comedy", "Entertainment", "Gaming", "Music") to place a video in a row.
@@ -444,17 +464,44 @@ async function pick(meta){
   catch(e) { say(apiErr(e), true); all().forEach(t => { t.disabled = false; }); }
 }
 
-let homeTab = location.hash === "#build" ? "diy" : "sug";
+const TABS = ["sug", "mkt", "diy"], TAB_HASH = {sug:"#suggested", mkt:"#markets", diy:"#build"};
+let homeTab = location.hash === "#build" ? "diy" : location.hash === "#markets" ? "mkt" : "sug";
 function showTab(t){
   homeTab = t;
-  ["sug", "diy"].forEach(k => {
+  TABS.forEach(k => {
     $("#p-" + k).hidden = k !== t;
     const b = $("#tab-" + k);
     b.classList.toggle("on", k === t);
     b.setAttribute("aria-selected", String(k === t));
     b.tabIndex = k === t ? 0 : -1;
   });
-  try { history.replaceState(null, "", t === "diy" ? "#build" : "#suggested"); } catch(e){}
+  try { history.replaceState(null, "", TAB_HASH[t]); } catch(e){}
+}
+/* ---------- Markets (business arm preview) ----------
+   Rows reuse videos from FEATURED by ytId (or archive.org id for ad-free files). */
+const MKT_ROWS = [
+  {title:"Leaders and investors", ids:["AwXmUXpjNw4", "pqzcCfUglws", "6VTSAs4Rsck"]},
+  {title:"Personal finance", ids:["jFlnRBO8mcg", "WhatIsMo1947"]},
+  {title:"How markets work", ids:["PHe0bXAIuk0", "A5w-dEgIU1M", "JMObz0Dgq7M"]}
+];
+const MKT_SOON = [
+  {code:"FOMC", name:"Fed press conferences", line:"The answers that moved rates, cut and posted the same day.", src:"Federal Reserve · US government work"},
+  {code:"EARN", name:"Earnings calls", line:"Guidance, margins and the analyst question that mattered, tagged by ticker.", src:"Company webcasts"},
+  {code:"HEAR", name:"Congressional hearings", line:"Fed chairs and CEOs under questioning, cut to the key exchanges.", src:"US Congress · US government work"}
+];
+function renderMarkets(){
+  const host = $("#mktrows"); if (!host) return;
+  host.innerHTML = "";
+  MKT_ROWS.forEach(r => {
+    const list = r.ids.map(id => FEATURED.find(f => vkey(f) === id)).filter(Boolean);
+    if (!list.length) return;
+    const sec = document.createElement("section"); sec.style.cssText = "display:grid;gap:12px";
+    sec.innerHTML = `<div class="rowhead"><h3>${esc(r.title)}</h3><span class="meta">${list.length}</span></div><div class="shelf"></div>`;
+    list.forEach(f => sec.querySelector(".shelf").appendChild(card(f, () => pick(Object.assign({}, f, {featured:true})))));
+    host.appendChild(sec);
+  });
+  $("#mktsoon").innerHTML = MKT_SOON.map(s => `<div class="tile soon"><div class="thumb">${s.code}</div>
+    <b>${esc(s.name)}</b><p>${esc(s.line)}</p><span class="meta">Coming soon · ${esc(s.src)}</span></div>`).join("");
 }
 const CATCOL = {"Sports":"#4ade80", "TV & Film":"#fb923c", "News":"#f87171", "Educational":"#a78bfa", "Business":"#fbbf24", "Tech & Science":"#38bdf8", "Outdoors":"#2dd4bf", "Comedy":"#facc15", "Entertainment":"#f472b6", "Gaming":"#818cf8", "Music":"#e879f9", "Featured":"#ffffff"};
 const ROW_ORDER = ["Sports", "TV & Film", "News", "Educational", "Business", "Tech & Science", "Outdoors", "Comedy", "Entertainment", "Gaming", "Music", "Featured"];
@@ -502,9 +549,24 @@ function home(){
     <p>Long videos, cut down to what is worth your time. Every reel has an end.</p></div>
     <div class="tabs" role="tablist" aria-label="Sections">
       <button class="tab" role="tab" id="tab-sug" aria-controls="p-sug">Suggested</button>
+      <button class="tab" role="tab" id="tab-mkt" aria-controls="p-mkt">Markets</button>
       <button class="tab" role="tab" id="tab-diy" aria-controls="p-diy">Build your own</button>
     </div>
     <div id="p-sug" role="tabpanel" aria-labelledby="tab-sug" style="display:grid;gap:12px"><p>Pick a video and scroll through its key moments.</p><div id="rows" style="display:grid;gap:32px"></div></div>
+    <div id="p-mkt" role="tabpanel" aria-labelledby="tab-mkt" style="display:grid;gap:36px;--accent:#fbbf24">
+      <section class="mkthero"><div class="row"><span class="adfree">Preview</span><span class="meta">Middleground Markets</span></div>
+        <h2>The moments that matter in markets, without the full hour.</h2>
+        <p>Fed meetings, earnings calls and investor interviews, cut to the parts worth knowing. Built for finance students and young professionals.</p>
+        <div class="row"><span class="chip">Interview prep</span><span class="chip">Same-day Fed reels</span><span class="chip">Tagged by ticker</span></div></section>
+      <div id="mktrows" style="display:grid;gap:32px"></div>
+      <section style="display:grid;gap:12px"><div class="rowhead"><h3>In the works</h3><span class="meta">Coming soon</span></div><div class="grid" id="mktsoon"></div></section>
+      <section style="display:grid;gap:12px"><div class="rowhead"><h3>Plans</h3><span class="meta">Sample pricing · not live</span></div>
+        <div class="plans">
+          <div class="plan"><b>Free</b><span class="price">$0</span><ul><li>Investor talks and explainer reels</li><li>Weekly "moments that mattered" email</li></ul></div>
+          <div class="plan hi"><b>Pro</b><span class="price">$7 <small>/ month</small></span><ul><li>Fed and earnings reels the same day</li><li>Searchable archive of every moment</li><li>Moments tagged by company and ticker</li></ul></div>
+          <div class="plan"><b>Clubs and career centers</b><span class="price">Site license</span><ul><li>Access for a whole investment club or school</li><li>Weekly market recap reels for interview prep</li></ul></div>
+        </div></section>
+    </div>
     <div id="p-diy" role="tabpanel" aria-labelledby="tab-diy" style="display:grid;gap:24px">
     <section style="display:grid;gap:12px"><h2>Make a highlight reel</h2><p>Paste a YouTube link. Get a short reel of the key moments.</p>
       <form class="urlform" id="addForm">
@@ -522,14 +584,18 @@ function home(){
     <p style="font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)">Made by PJ Duffy</p>
   </div>`;
 
-  ["sug", "diy"].forEach(k => {
+  TABS.forEach((k, i) => {
     $("#tab-" + k).onclick = () => showTab(k);
     $("#tab-" + k).onkeydown = e => {
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const o = k === "sug" ? "diy" : "sug"; showTab(o); $("#tab-" + o).focus(); }
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        const o = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
+        showTab(o); $("#tab-" + o).focus();
+      }
     };
   });
   showTab(homeTab);
   renderRows();
+  renderMarkets();
   autoCategorize();
   const mine = videos.filter(v => !v.featured);
   if (mine.length) {
