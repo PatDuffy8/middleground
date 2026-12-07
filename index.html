@@ -58,7 +58,7 @@ button.tile:hover{border-color:var(--fg);border-top-color:var(--accent,var(--fg)
 .tile .thumb{aspect-ratio:16/9;max-width:100%;background:#111;display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:13px;position:relative}
 .tile .thumb img,.tile .thumb video{width:100%;height:100%;object-fit:cover}
 .tile.file .thumb::after{content:"";position:absolute;inset:0;background:var(--accent,transparent);mix-blend-mode:color;opacity:.6;pointer-events:none}
-.tile b{font-weight:600;overflow-wrap:anywhere;line-height:1.3}
+.tile b{font-weight:600;overflow-wrap:anywhere;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font:500 12px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .btn{border:1px solid var(--fg);background:var(--bg);color:var(--fg);border-radius:0;padding:9px 18px;font-weight:600}
 .btn:hover{background:var(--panel)}
@@ -184,7 +184,7 @@ window.ytReady = new Promise(function(res){
 <div class="app">
   <header>
     <button class="brand" id="home" aria-label="Home" title="Home"><i></i>Middleground</button>
-    <span class="tag">v0.31</span>
+    <span class="tag">v0.32</span>
   </header>
   <main id="main"></main>
 </div>
@@ -200,6 +200,8 @@ const store = {
 
 /* ---------- State ---------- */
 const LIB_KEY = "mg:library";
+/* Developer tools (API key box, "Copy as featured entry") only show with ?dev in the address */
+const DEV = /[?&]dev\b/.test(location.search);
 let videos = (store.get(LIB_KEY) || []).map(v => Object.assign({}, v, {type:"yt"}));
 const persist = () => store.set(LIB_KEY, videos.filter(v => v.type === "yt"));
 const cleanup = [];
@@ -512,12 +514,17 @@ function renderRows(){
   const groups = {};
   /* popular YouTube picks first, ad-free files after them, inside each category */
   FEATURED.filter(f => !f.src).concat(FEATURED.filter(f => f.src)).forEach(f => { const c = ROW_ORDER.includes(f.cat) ? f.cat : "Featured"; (groups[c] = groups[c] || []).push(f); });
+  /* a row with a single video looks empty: fold those into "More picks" at the end */
+  ROW_ORDER.filter(c => c !== "Featured" && groups[c] && groups[c].length < 2).forEach(c => {
+    (groups.Featured = groups.Featured || []).push(...groups[c]); delete groups[c];
+  });
   ROW_ORDER.filter(c => groups[c]).forEach(c => {
     const sec = document.createElement("section"); sec.style.cssText = "display:grid;gap:12px";
     sec.style.setProperty("--accent", CATCOL[c] || "#fff");
-    sec.innerHTML = `<div class="rowhead"><h3>${esc(c)}</h3><span class="meta">${groups[c].length}</span></div><div class="shelf"></div>`;
+    sec.innerHTML = `<div class="rowhead"><h3>${esc(c === "Featured" ? "More picks" : c)}</h3><span class="meta">${groups[c].length}</span></div><div class="shelf"></div>`;
     groups[c].forEach(f => {
       const t = card(f, () => pick(Object.assign({}, f, {featured:true})));
+      if (c === "Featured" && CATCOL[f.cat]) t.style.setProperty("--accent", CATCOL[f.cat]);
       sec.querySelector(".shelf").appendChild(t);
       if (!f.name) fillTitle(f, t);
     });
@@ -568,18 +575,18 @@ function home(){
         </div></section>
     </div>
     <div id="p-diy" role="tabpanel" aria-labelledby="tab-diy" style="display:grid;gap:24px">
-    <section style="display:grid;gap:12px"><h2>Make a highlight reel</h2><p>Paste a YouTube link. Get a short reel of the key moments.</p>
+    <section style="display:grid;gap:12px"><h2>Make a highlight reel</h2><p>Paste a YouTube link to turn it into a reel you can scroll.</p>
       <form class="urlform" id="addForm">
         <input id="url" type="text" autocomplete="off" placeholder="Paste a YouTube link" aria-label="YouTube link">
         <button class="btn primary" id="addBtn" type="submit">Make reel</button>
       </form>
       <div id="msg" role="status"></div></section>
     <section id="libsec" style="display:grid;gap:12px" hidden><h2>Your reels</h2><div class="grid" id="lib"></div></section>
-    <details class="note"><summary>Developer: YouTube API key</summary>
+    ${DEV ? `<details class="note"><summary>Developer: YouTube API key</summary>
       <div style="display:grid;gap:8px;padding-top:8px">
         <span>${hasKey ? "A key is saved in this browser." : "Optional. With a key, reels use the timestamps people write in comments. Without one, videos are cut into even 30-second clips."}</span>
         <form class="urlform" id="keyForm"><input id="key" type="text" autocomplete="off" placeholder="API key" aria-label="API key"><button class="btn" type="submit">${hasKey ? "Replace key" : "Save key"}</button>${hasKey ? `<button class="btn danger" id="clearKey" type="button">Remove key</button>` : ""}</form>
-      </div></details></div>
+      </div></details>` : ""}</div>
     <p class="note">Ad-free videos are public-domain files that play with no ads. Popular videos and reels you build from YouTube links play in YouTube's own player: views and ads still go to the creator, and some creators turn off embedding.</p>
     <p style="font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:12px;border-top:1px solid var(--line)">Made by PJ Duffy</p>
   </div>`;
@@ -603,7 +610,7 @@ function home(){
     mine.forEach(v => $("#lib").appendChild(card(v, () => pick(v))));
   }
 
-  $("#keyForm").onsubmit = e => {
+  if ($("#keyForm")) $("#keyForm").onsubmit = e => {
     e.preventDefault();
     const k = $("#key").value.trim();
     if (k) { store.set("mg:key", k); home(); }
@@ -647,7 +654,7 @@ function edit(v){
         <div class="row">
           <button class="btn" id="mark">Mark clip here (10s)</button>
           <button class="btn" id="hl">Find highlights</button>
-          <button class="btn" id="copyf">Copy as featured entry</button>
+          ${DEV ? `<button class="btn" id="copyf">Copy as featured entry</button>` : ""}
           <button class="btn" id="resplit">Re-split</button>
           <label class="meta" for="len">Clip length</label>
           <input id="len" type="number" min="5" max="120" value="30" style="width:64px;background:var(--panel);border:1px solid var(--line);border-radius:0;padding:6px">
@@ -686,7 +693,7 @@ function edit(v){
   };
   const resplit = () => { splitVideo(v, ctl.dur(), +$("#len").value); list(v, ctl); };
   $("#resplit").onclick = resplit;
-  $("#copyf").onclick = async () => {
+  if ($("#copyf")) $("#copyf").onclick = async () => {
     const txt = `{ytId:${JSON.stringify(v.ytId)}, name:${JSON.stringify(v.name)}, moments:${JSON.stringify(v.moments.map(m => [Math.round(m.start), Math.round(m.end), m.title]))}},`;
     try { await navigator.clipboard.writeText(txt); $("#hlmsg").textContent = "Copied. Paste it into the FEATURED list in index.html."; }
     catch(e) { $("#hlmsg").textContent = txt; }
@@ -739,9 +746,9 @@ async function shareIt(btn, v, i, text){
 function feed(v){
   leave();
   $("#main").innerHTML = `<div class="feedwrap">
-    <div class="feedtop"><button class="pill" id="back">← Clips</button>${`<button class="pill on" id="auto" aria-pressed="true" title="Move to the next clip when one ends">Auto-advance: on</button>`}<span class="pill meta" id="count"></span></div>
+    <div class="feedtop"><button class="pill" id="back">${v.featured ? "← All videos" : "← Clips"}</button>${`<button class="pill on" id="auto" aria-pressed="true" title="Move to the next clip when one ends">Auto-advance: on</button>`}<span class="pill meta" id="count"></span></div>
     <div class="feed" id="feed"></div></div>`;
-  $("#back").onclick = () => edit(v);
+  $("#back").onclick = () => v.featured ? home() : edit(v);   /* hand-picked reels have nothing to edit */
   const f = $("#feed");
   v.moments.forEach((m, i) => {
     const c = document.createElement("section"); c.className = "card"; c.dataset.i = i;
