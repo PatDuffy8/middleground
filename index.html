@@ -184,7 +184,7 @@ window.ytReady = new Promise(function(res){
 <div class="app">
   <header>
     <button class="brand" id="home" aria-label="Home" title="Home"><i></i>Middleground</button>
-    <span class="tag">v0.32</span>
+    <span class="tag">v0.33</span>
   </header>
   <main id="main"></main>
 </div>
@@ -434,6 +434,8 @@ const FEATURED = [
   {ytId:"whW1qJZwxs0", name:"The Rise Of Nintendo", channel:"CNBC", duration:1246, cat:"Gaming", moments:[[43,125,"Nintendo and the market today"],[125,188,"The pivot to electronic toys"],[188,257,"The first major hits"],[266,322,"The US video game crash of 1983"],[322,445,"Launching the NES"],[460,546,"Super Mario and the competition"],[652,726,"Reinventing play with the Wii"],[726,790,"From Wii U to the Switch"],[799,903,"The Nintendo difference"],[974,1084,"Mobile and cloud strategy"],[1091,1246,"Life after Miyamoto"]]},
   {ytId:"JMObz0Dgq7M", name:"Gold Explained, Finally", channel:"Johnny Harris", duration:1935, cat:"Business", moments:[[8,86,"Why do we care about gold?"],[107,234,"Gold's origins"],[258,409,"Gold becomes money"],[432,574,"Why gold beat silver"],[709,852,"The gold standard"],[910,1056,"The Fed and gold"],[1181,1326,"Pegged to gold: why the standard cracked"],[1398,1544,"Gold strikes back"],[1561,1660,"Money after gold"],[1699,1844,"The new gold surge"]]},
   {ytId:"pqzcCfUglws", name:"The Psychology of Human Misjudgement - Charlie Munger Full Speech", channel:"BuffettMungerWisdom", duration:4582, cat:"Business", moments:[[27,174,"Why Munger studies human misjudgment"],[174,325,"Incentives and the liking tendency"],[382,541,"Disliking, doubt and inconsistency-avoidance"],[632,786,"Curiosity, fairness and envy"],[825,978,"Reciprocation, association and denial"],[1202,1346,"Self-regard, over-optimism and deprival"],[1583,1733,"Social proof, contrast, stress and availability"],[1925,2079,"Use it or lose it, drugs and aging"],[2351,2505,"Authority, twaddle and reason-respecting"],[3336,3486,"Milgram and combining the tendencies"],[4062,4221,"Psychology and economics"],[4336,4490,"Questions from the audience"]]},
+  /* Fed press conference: US government work. Moments from a timestamped transcript of this video */
+  {ytId:"hs8YWtNQQ40", name:"FOMC Press Conference, October 28, 2026", channel:"Federal Reserve", cat:"News", moments:[[8,65,"The decision: rates held at 3.75% to 4%"],[65,127,"How Warsh reads the economy"],[127,230,"What's happening with jobs"],[379,449,"Why the Fed is changing its 2027 meeting schedule"],[449,540,"Price stability isn't tied to a date"],[834,960,"Inflation expectations, and who inflation hurts most"],[1365,1500,"AI investment and whether rate moves still bite"]]},
   /* Markets additions: moments start at the creator's own chapter markers */
   {ytId:"AwXmUXpjNw4", name:"Jamie Dimon talks Trump, AI and America's future on The Axios Show | Full Interview", channel:"Axios", cat:"Business", moments:[[247,387,"Dimon's outlook for the next decade"],[387,483,"The biggest risks facing America"],[483,600,"Iran, Russia and China"],[708,767,"Why cyber is the AI risk he worries about most"],[767,879,"AI, jobs and retraining workers"],[1468,1618,"Why CEOs should speak up"],[1800,1897,"Tariffs and government intervention"],[2037,2130,"How much longer he'll run JPMorgan"],[2265,2378,"His management advice"],[2378,2403,"Business advice he rejects"]]},
   {ytId:"jFlnRBO8mcg", name:"The Savings Expert: Passive Income Is A Scam! Post-Traumatic Broke Syndrome Is Controlling Millions!", channel:"The Diary Of A CEO", cat:"Business", moments:[[141,271,"Why learning to spend matters"],[462,612,"Is chasing status a mistake?"],[931,1061,"Every money choice is a trade-off"],[1063,1169,"When saving becomes an addiction"],[1169,1319,"Can money make you happy?"],[1860,1985,"Saving as a way of spending"],[1985,2104,"Envy of other people's wealth"],[2104,2254,"The spectrum of financial independence"],[2325,2475,"How people actually reach financial independence"],[2935,3085,"Why we're wired to want more"],[3279,3340,"Why early retirees often regret it"],[3340,3474,"The passive income myth"],[3535,3685,"Do you need to know economics?"],[4123,4238,"How wealth inequality divides people"],[5116,5231,"Is he optimistic about the Western economy?"],[6757,6907,"Money and raising kids"],[6930,7080,"A formula for spending"]]},
@@ -482,12 +484,12 @@ function showTab(t){
 /* ---------- Markets (business arm preview) ----------
    Rows reuse videos from FEATURED by ytId (or archive.org id for ad-free files). */
 const MKT_ROWS = [
+  {title:"Fed meetings", ids:["hs8YWtNQQ40"]},
   {title:"Leaders and investors", ids:["AwXmUXpjNw4", "pqzcCfUglws", "6VTSAs4Rsck"]},
   {title:"Personal finance", ids:["jFlnRBO8mcg", "WhatIsMo1947"]},
   {title:"How markets work", ids:["PHe0bXAIuk0", "A5w-dEgIU1M", "JMObz0Dgq7M"]}
 ];
 const MKT_SOON = [
-  {code:"FOMC", name:"Fed press conferences", line:"The answers that moved rates, cut and posted the same day.", src:"Federal Reserve · US government work"},
   {code:"EARN", name:"Earnings calls", line:"Guidance, margins and the analyst question that mattered, tagged by ticker.", src:"Company webcasts"},
   {code:"HEAR", name:"Congressional hearings", line:"Fed chairs and CEOs under questioning, cut to the key exchanges.", src:"US Congress · US government work"}
 ];
